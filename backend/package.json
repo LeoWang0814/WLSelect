@@ -1,11 +1,11 @@
 {
-  "name": "wlselect",
+  "name": "wlselect-backend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 4000",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 4000",
     "lint": "next lint",
     "seed": "tsx prisma/seed.ts",
     "db:up": "docker compose up -d",
@@ -17,7 +17,6 @@
     "@prisma/client": "^6.3.1",
     "bcryptjs": "^2.4.3",
     "clsx": "^2.1.1",
-    "lucide-react": "^0.511.0",
     "next": "^15.2.0",
     "next-auth": "^5.0.0-beta.25",
     "react": "^19.0.0",
@@ -26,15 +25,11 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.0.9",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.13.4",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.5.3",
     "prisma": "^6.3.1",
-    "tailwindcss": "^4.0.9",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2"
   }
