@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
 import { Card } from "@/components/card";
 import { useIdentity } from "@/components/identity-provider";
 import { useLocale } from "@/components/locale-provider";
+import { loginWithCredentials } from "@/lib/auth-client";
 import { Role } from "@/lib/types";
 
 export function RoleLoginCard({
@@ -26,8 +26,8 @@ export function RoleLoginCard({
   const { locale } = useLocale();
   const { selectStudent, selectTeacher } = useIdentity();
   const router = useRouter();
-  const [email, setEmail] = useState(role === "teacher" ? "reyes@wlselect.edu" : role === "admin" ? "admin@wlselect.edu" : "maya@wlselect.edu");
-  const [password, setPassword] = useState("Password123!");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -35,16 +35,15 @@ export function RoleLoginCard({
     setSubmitting(true);
     setError(null);
 
-    const result = await signIn("credentials", {
+    const result = await loginWithCredentials({
       email,
       password,
-      expectedRole: role,
-      redirect: false
+      expectedRole: role
     });
 
     setSubmitting(false);
 
-    if (result?.error) {
+    if (!result.ok) {
       setError(locale === "zh" ? "邮箱、密码或身份不正确。" : "Email, password, or account role is incorrect.");
       return;
     }
@@ -63,9 +62,11 @@ export function RoleLoginCard({
     <Card>
       <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
       <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{description}</p>
-      <form className="mt-6 space-y-4">
+      <form className="mt-6 space-y-4" autoComplete="off">
         <input
           type="email"
+          name={`wlselect-${role}-email`}
+          autoComplete="off"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="Email"
@@ -73,6 +74,8 @@ export function RoleLoginCard({
         />
         <input
           type="password"
+          name={`wlselect-${role}-password`}
+          autoComplete="new-password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           placeholder="Password"

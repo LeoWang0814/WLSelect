@@ -1,4 +1,4 @@
-# WLSelect Frontend
+﻿# WLSelect Frontend
 
 独立前端仓库，部署目标：`select.wlsa.club`（Vercel）。
 
@@ -14,13 +14,13 @@
 1. 安装依赖：
    - `npm install`
 2. 配置环境变量：
-   - `cp .env.example .env.local`（Windows PowerShell: `Copy-Item .env.example .env.local`）
+   - `Copy-Item .env.example .env.local`
 3. 启动前端（默认 `http://localhost:3000`）：
    - `npm run dev`
 
 ## Vercel 部署
 
-1. 将 `frontend` 目录作为独立仓库推到 GitHub。
+1. 将 `frontend` 目录作为独立仓库推送到 GitHub。
 2. 在 Vercel 导入该仓库。
 3. 设置环境变量：
    - `NEXT_PUBLIC_API_BASE_URL=https://api.select.wlsa.club`

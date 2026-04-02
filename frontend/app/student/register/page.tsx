@@ -1,16 +1,16 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react";
 
 import { Card } from "@/components/card";
 import { useIdentity } from "@/components/identity-provider";
 import { useLocale } from "@/components/locale-provider";
+import { loginWithCredentials } from "@/lib/auth-client";
 
 export default function StudentRegisterPage() {
-  const { copy, locale } = useLocale();
+  const { copy } = useLocale();
   const { selectStudent } = useIdentity();
   const router = useRouter();
   const [form, setForm] = useState({
@@ -30,7 +30,7 @@ export default function StudentRegisterPage() {
 
   async function handleSignup() {
     if (form.password !== form.confirmPassword) {
-      setError(locale === "zh" ? "两次输入的密码不一致。" : "Passwords do not match.");
+      setError("Passwords do not match.");
       return;
     }
 
@@ -47,7 +47,7 @@ export default function StudentRegisterPage() {
         password: form.password,
         role: "student",
         name: form.name,
-        language: locale,
+        language: "en",
         gradeLevel: form.gradeLevel,
         system: form.system
       })
@@ -56,15 +56,14 @@ export default function StudentRegisterPage() {
     if (!response.ok) {
       const payload = await response.json().catch(() => null);
       setSubmitting(false);
-      setError(payload?.error ?? (locale === "zh" ? "注册失败。" : "Signup failed."));
+      setError(payload?.error ?? payload?.detail ?? "Signup failed.");
       return;
     }
 
-    await signIn("credentials", {
+    await loginWithCredentials({
       email: form.email,
       password: form.password,
-      expectedRole: "student",
-      redirect: false
+      expectedRole: "student"
     });
 
     selectStudent();
@@ -76,11 +75,9 @@ export default function StudentRegisterPage() {
   return (
     <div className="mx-auto max-w-2xl py-8">
       <Card>
-        <h1 className="text-3xl font-semibold tracking-tight">{locale === "zh" ? "学生注册" : "Student registration"}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Student registration</h1>
         <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-          {locale === "zh"
-            ? "创建学生账号后，你仍然可以匿名显示评论内容，但系统会安全地保存你的收藏和互动记录。"
-            : "Create a student account to save favorites and activity, while still keeping commentary display privacy-aware."}
+          Create a student account to save favorites and activity while keeping discussion display privacy-aware.
         </p>
         <div className="mt-5 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{copy.privacyWarning}</div>
         <form className="mt-6 grid gap-4 md:grid-cols-2">
@@ -102,13 +99,13 @@ export default function StudentRegisterPage() {
             type="password"
             value={form.confirmPassword}
             onChange={(event) => setForm((current) => ({ ...current, confirmPassword: event.target.value }))}
-            placeholder={locale === "zh" ? "确认密码" : "Confirm password"}
+            placeholder="Confirm password"
             className="rounded-2xl border border-[var(--border)] px-4 py-3 outline-none focus:border-[var(--primary)]"
           />
           <input
             value={form.name}
             onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
-            placeholder={locale === "zh" ? "账号名称" : "Account name"}
+            placeholder="Account name"
             className="rounded-2xl border border-[var(--border)] px-4 py-3 outline-none focus:border-[var(--primary)] md:col-span-2"
           />
           <select
@@ -128,16 +125,17 @@ export default function StudentRegisterPage() {
           >
             <option>AP</option>
             <option>AL</option>
+            <option>GENERAL</option>
           </select>
           {error ? <div className="text-sm text-[var(--danger)] md:col-span-2">{error}</div> : null}
           <button type="button" onClick={() => void handleSignup()} className="rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white md:col-span-2">
-            {submitting ? (locale === "zh" ? "创建中..." : "Creating account...") : locale === "zh" ? "创建账号" : "Create account"}
+            {submitting ? "Creating account..." : "Create account"}
           </button>
         </form>
         <div className="mt-4 text-sm text-[var(--muted)]">
-          {locale === "zh" ? "已有账号？" : "Already registered?"}{" "}
+          Already registered?{" "}
           <Link href="/student/login" className="font-semibold text-[var(--primary)]">
-            {locale === "zh" ? "登录" : "Log in"}
+            Log in
           </Link>
         </div>
       </Card>

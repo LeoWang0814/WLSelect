@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { ArrowLeftRight, Bell, LogOut, Search } from "lucide-react";
-import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -10,6 +9,7 @@ import { useIdentity } from "@/components/identity-provider";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { RoleBadge } from "@/components/role-badge";
 import { useLocale } from "@/components/locale-provider";
+import { logoutSession } from "@/lib/auth-client";
 import { AppUser } from "@/lib/types";
 
 export function Topbar({
@@ -37,8 +37,7 @@ export function Topbar({
     clearIdentity();
 
     if (user) {
-      await signOut({ callbackUrl: "/" });
-      return;
+      await logoutSession();
     }
 
     router.push("/");

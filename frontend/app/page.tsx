@@ -84,7 +84,10 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
-            <Link href="/me/profile" className="block rounded-[32px] bg-slate-950 p-6 text-white transition hover:opacity-95">
+            <Link
+              href="/me/profile"
+              className="block rounded-[32px] border border-[var(--border)] bg-[linear-gradient(145deg,_rgba(10,102,194,0.12),_rgba(255,255,255,1)_55%)] p-6 text-[var(--foreground)] transition hover:border-[var(--primary)]"
+            >
               <div className="text-lg font-semibold tracking-tight">{studentCopy.profileTitle}</div>
               <div className="mt-6 flex items-center gap-4">
                 <img src={user?.avatar ?? "https://api.dicebear.com/9.x/initials/svg?seed=WL"} alt={user?.name ?? "Student"} className="h-16 w-16 rounded-[22px] object-cover" />
@@ -158,7 +161,10 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <Link href={user ? "/me/profile" : "/login"} className="block rounded-[28px] bg-slate-950 p-5 text-white transition hover:opacity-95">
+          <Link
+            href={user ? "/me/profile" : "/login"}
+            className="block rounded-[28px] border border-[var(--border)] bg-[linear-gradient(145deg,_rgba(10,102,194,0.12),_rgba(255,255,255,1)_55%)] p-5 text-[var(--foreground)] transition hover:border-[var(--primary)]"
+          >
             <div className="text-sm font-semibold">{copy.profile}</div>
             <div className="mt-3 flex items-center gap-3">
               <img src={user?.avatar ?? "https://api.dicebear.com/9.x/initials/svg?seed=WL"} alt={user?.name ?? "Guest"} className="h-12 w-12 rounded-2xl object-cover" />

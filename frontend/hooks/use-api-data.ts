@@ -21,7 +21,7 @@ export function useApiData<T>(url: string) {
 
         if (!response.ok) {
           const payload = await response.json().catch(() => null);
-          throw new Error(payload?.error ?? "Request failed.");
+          throw new Error(payload?.error ?? payload?.detail ?? "Request failed.");
         }
 
         const payload = (await response.json()) as T;

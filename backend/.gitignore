@@ -1,8 +1,7 @@
-.next
-node_modules
 .env
 .env.local
-dist
-coverage
 *.log
 .DS_Store
+__pycache__/
+*.pyc
+data/store.json

@@ -6,6 +6,10 @@ backend/.next
 backend/node_modules
 backend/.env
 backend/.env.local
+backend/.venv
+backend/__pycache__
+backend/*.pyc
+backend/data/store.json
 dist
 coverage
 *.log
